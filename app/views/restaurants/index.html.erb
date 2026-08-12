@@ -1,0 +1,22 @@
+<div class="container my-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Tous les restaurants</h1>
+    <%= link_to new_restaurant_path, class: "btn btn-primary" do %>
+      <i class="fa-solid fa-plus"></i> Nouveau restaurant
+    <% end %>
+  </div>
+
+  <div class="row">
+    <% @restaurants.each do |restaurant| %>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title"><%= restaurant.name %></h5>
+            <p class="card-text"><%= truncate(restaurant.address, length: 100) %></p>
+            <%= link_to "Voir les reviews", restaurant_path(restaurant), class: "btn btn-sm btn-outline-primary" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

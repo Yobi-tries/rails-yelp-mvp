@@ -1,0 +1,5 @@
+<%= simple_form_for [@restaurant, @review] do |f| %>
+  <%= f.input :content, label: "Ton avis" %>
+  <%= f.input :rating, collection: 0..5, label: "Note" %>
+  <%= f.button :submit, "Publier l'avis", class: "btn btn-primary" %>
+<% end %>

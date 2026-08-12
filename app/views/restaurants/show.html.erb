@@ -1,0 +1,46 @@
+<div class="container my-4">
+  <!-- En-tête restaurant -->
+  <div class="mb-4">
+    <h1><%= @restaurant.name %></h1>
+    <p class="text-muted mb-1">
+      <i class="fa-solid fa-location-dot"></i> <%= @restaurant.address %>
+    </p>
+    <% if @restaurant.phone_number.present? %>
+      <p class="text-muted mb-1">
+        <i class="fa-solid fa-phone"></i> <%= @restaurant.phone_number %>
+      </p>
+    <% end %>
+    <span class="badge bg-secondary text-capitalize"><%= @restaurant.category %></span>
+  </div>
+
+  <!-- Liste des avis -->
+  <h2 class="h4 mb-3">Avis (<%= @restaurant.reviews.count %>)</h2>
+
+  <% if @restaurant.reviews.any? %>
+    <% @restaurant.reviews.each do |review| %>
+      <div class="card mb-2">
+        <div class="card-body">
+          <div class="mb-1">
+            <% review.rating.times do %>
+              <i class="fa-solid fa-star text-warning"></i>
+            <% end %>
+            <% (5 - review.rating).times do %>
+              <i class="fa-regular fa-star text-warning"></i>
+            <% end %>
+          </div>
+          <p class="card-text mb-0"><%= review.content %></p>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <p class="text-muted">Aucun avis pour le moment. Sois le premier !</p>
+  <% end %>
+
+  <!-- Formulaire d'ajout d'avis intégré -->
+  <div class="mt-4">
+    <h2 class="h5 mb-3">Laisser un avis</h2>
+    <%= render "reviews/form" %>
+  </div>
+
+  <%= link_to "← Retour à la liste", restaurants_path, class: "btn btn-link mt-3 px-0" %>
+</div>
